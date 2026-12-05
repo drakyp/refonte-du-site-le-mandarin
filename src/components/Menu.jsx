@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import Reveal from './Reveal';
-import { Phone } from './icons';
+import { Calendar } from './icons';
 import duck from '../assets/duck.webp';
 import boeufBasilic from '../assets/boeuf-basilic.webp';
 import gambas from '../assets/gambas.webp';
@@ -251,7 +251,7 @@ const formulas = [
   },
 ];
 
-const Menu = () => {
+const Menu = ({ onOpenReservation }) => {
   const [activeCatId, setActiveCatId] = useState('plats');
   const [hoveredPreview, setHoveredPreview] = useState(null);
 
@@ -529,15 +529,16 @@ const Menu = () => {
 
               <div className="mt-12 pt-8 border-t border-ink/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                 <p className="text-sm text-ink-soft">
-                  Pour les dîners et les grandes tablées, la réservation par téléphone est conseillée.
+                  Pour les dîners et les grandes tablées, réservez votre table en ligne ou par téléphone.
                 </p>
-                <a
-                  href="tel:0143290714"
+                <button
+                  type="button"
+                  onClick={onOpenReservation}
                   className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-vermilion hover:bg-vermilion-dark text-paper transition-colors text-xs uppercase tracking-[0.18em] font-medium shrink-0"
                 >
-                  <Phone size={14} aria-hidden="true" />
+                  <Calendar size={14} aria-hidden="true" />
                   <span>Réserver une table</span>
-                </a>
+                </button>
               </div>
             </div>
           </div>

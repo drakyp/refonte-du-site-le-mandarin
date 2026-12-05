@@ -6,3 +6,6 @@ export { default as ChevronLeft } from 'lucide-react/dist/esm/icons/chevron-left
 export { default as ChevronRight } from 'lucide-react/dist/esm/icons/chevron-right.js';
 export { default as Plus } from 'lucide-react/dist/esm/icons/plus.js';
 export { default as Minus } from 'lucide-react/dist/esm/icons/minus.js';
+export { default as Calendar } from 'lucide-react/dist/esm/icons/calendar.js';
+export { default as Check } from 'lucide-react/dist/esm/icons/check.js';
+export { default as Copy } from 'lucide-react/dist/esm/icons/copy.js';

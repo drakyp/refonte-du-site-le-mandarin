@@ -39,5 +39,6 @@
    - *Formules & Menus* : feuillet encarté en colonnes typographiques avec filets fins, mention claire "Exclusivement sur place".
 5. **Planche Contact / Atmosphère (`Gallery.jsx`)** : composition asymétrique façon revue photo (`Fig. 01` à `Fig. 08`) + visionneuse (lightbox) sobre au clavier et au clic.
 6. **Livre d'Or (`Reviews.jsx`)** : citations éditoriales d'habitués et note Google intégrée sans cartes ni avatars génériques.
-7. **Carnet Pratique (`Contact.jsx`)** : fusion de l'accès, des horaires en direct, de la carte Google Maps et des questions essentielles (accordéon sobre) en 2 colonnes équilibrées.
+7. **Carnet Pratique (`Contact.jsx`)** : fusion de l'accès, des horaires en direct, de la carte Google Maps et des questions essentielles (accordéon sobre) en 2 colonnes équilibrées, avec double action réserver en ligne / appeler.
 8. **Pied de page (`Footer.jsx`)** : colophon sombre encre/laque, sceau **林**, liens rapides et adresse.
+9. **Tiroir de Réservation (`ReservationDrawer.jsx`)** : panneau latéral sur papier ivoire à filets fins (`1 à 8 couverts` en ligne, orientation téléphonique fluide pour `9+`, horaires dynamiques sur l'heure de Paris, branchement optionnel vers Google Apps Script avec repli téléphone + copie du récapitulatif).

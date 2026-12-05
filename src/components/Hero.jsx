@@ -1,10 +1,10 @@
 import React from 'react';
-import { Phone, ArrowUpRight } from './icons';
+import { Phone, ArrowUpRight, Calendar } from './icons';
 import OpenStatus from './OpenStatus';
 import SealStamp from './SealStamp';
 import heroImg from '../assets/ambiance.webp';
 
-const Hero = () => {
+const Hero = ({ onOpenReservation }) => {
   return (
     <section
       id="hero"
@@ -66,13 +66,14 @@ const Hero = () => {
 
           {/* Bloc actions ancré à droite */}
           <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col items-stretch sm:items-center lg:items-end gap-3.5">
-            <a
-              href="tel:0143290714"
+            <button
+              type="button"
+              onClick={onOpenReservation}
               className="inline-flex items-center justify-center gap-3 px-7 py-4 bg-vermilion hover:bg-vermilion-dark text-paper transition-colors text-xs uppercase tracking-[0.18em] font-medium w-full sm:w-auto lg:w-full max-w-xs"
             >
-              <Phone size={15} aria-hidden="true" />
-              <span>Réserver · 01 43 29 07 14</span>
-            </a>
+              <Calendar size={15} aria-hidden="true" />
+              <span>Réserver une table</span>
+            </button>
             <a
               href="#menu"
               className="inline-flex items-center justify-center gap-2 px-7 py-4 border border-paper/55 text-paper hover:bg-paper hover:text-lacquer transition-colors text-xs uppercase tracking-[0.18em] font-medium w-full sm:w-auto lg:w-full max-w-xs"
@@ -91,9 +92,13 @@ const Hero = () => {
           <p className="font-mono text-xs uppercase tracking-[0.18em] text-paper/80">
             5 Rue de Montfaucon, Paris VIᵉ · M° Mabillon
           </p>
-          <p className="font-mono text-xs uppercase tracking-[0.18em] text-paper/75 hidden md:block">
-            Sur place &amp; à emporter
-          </p>
+          <a
+            href="tel:0143290714"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-paper/80 hover:text-paper transition-colors"
+          >
+            <Phone size={12} aria-hidden="true" />
+            <span>01 43 29 07 14</span>
+          </a>
         </div>
       </div>
     </section>

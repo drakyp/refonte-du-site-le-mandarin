@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import Reveal from './Reveal';
 import OpenStatus from './OpenStatus';
-import { Phone, Plus, Minus, ArrowUpRight } from './icons';
+import { Phone, Plus, Minus, ArrowUpRight, Calendar } from './icons';
 
 const faqs = [
   {
@@ -22,11 +22,11 @@ const faqs = [
   {
     question: 'Faut-il réserver sa table à l’avance ?',
     answer:
-      'La réservation par téléphone est conseillée pour le dîner, le week-end et les grandes tablées. Nous accueillons bien sûr aussi les convives de passage selon les disponibilités.',
+      'La réservation en ligne sur ce site ou par téléphone est conseillée pour le dîner, le week-end et les grandes tablées. Nous accueillons bien sûr aussi les convives de passage selon les disponibilités.',
   },
 ];
 
-const Contact = () => {
+const Contact = ({ onOpenReservation }) => {
   const [openFaqIndex, setOpenFaqIndex] = useState(0);
 
   return (
@@ -112,13 +112,21 @@ const Contact = () => {
                 <dt className="sm:col-span-4 font-mono text-xs uppercase tracking-[0.16em] text-ink-muted">
                   Réservations
                 </dt>
-                <dd className="sm:col-span-8">
+                <dd className="sm:col-span-8 flex flex-wrap items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={onOpenReservation}
+                    className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-vermilion hover:bg-vermilion-dark text-paper transition-colors text-xs uppercase tracking-[0.18em] font-medium"
+                  >
+                    <Calendar size={15} aria-hidden="true" />
+                    <span>Réserver en ligne</span>
+                  </button>
                   <a
                     href="tel:0143290714"
-                    className="inline-flex items-center gap-3 px-6 py-3.5 bg-vermilion hover:bg-vermilion-dark text-paper transition-colors text-xs uppercase tracking-[0.18em] font-medium"
+                    className="inline-flex items-center gap-2.5 px-5 py-3.5 border border-rule hover:border-ink text-ink transition-colors text-xs font-mono uppercase tracking-[0.14em]"
                   >
-                    <Phone size={15} aria-hidden="true" />
-                    <span>Appeler le 01 43 29 07 14</span>
+                    <Phone size={14} aria-hidden="true" />
+                    <span>01 43 29 07 14</span>
                   </a>
                 </dd>
               </div>

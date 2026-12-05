@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
-import { Menu, X, Phone } from './icons';
+import { Menu, X, Phone, Calendar } from './icons';
 
-const Navbar = () => {
+const Navbar = ({ onOpenReservation }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
@@ -22,6 +22,11 @@ const Navbar = () => {
   ];
 
   const isSolid = isScrolled || isMobileMenuOpen;
+
+  const handleMobileReserve = () => {
+    setIsMobileMenuOpen(false);
+    if (onOpenReservation) onOpenReservation();
+  };
 
   return (
     <header
@@ -69,17 +74,18 @@ const Navbar = () => {
             </a>
           ))}
 
-          <a
-            href="tel:0143290714"
+          <button
+            type="button"
+            onClick={onOpenReservation}
             className={`inline-flex items-center gap-2 px-4 py-2 text-xs uppercase tracking-[0.16em] font-medium transition-colors ${
               isSolid
                 ? 'bg-vermilion text-paper hover:bg-vermilion-dark'
                 : 'border border-paper/60 text-paper hover:bg-paper hover:text-lacquer'
             }`}
           >
-            <Phone size={13} aria-hidden="true" />
+            <Calendar size={13} aria-hidden="true" />
             <span>Réserver</span>
-          </a>
+          </button>
         </div>
 
         {/* Mobile Toggle */}
@@ -99,7 +105,7 @@ const Navbar = () => {
       {/* Mobile Drawer */}
       <div
         className={`lg:hidden overflow-hidden transition-all duration-300 ease-editorial bg-paper ${
-          isMobileMenuOpen ? 'max-h-[420px] border-t border-rule' : 'max-h-0'
+          isMobileMenuOpen ? 'max-h-[460px] border-t border-rule' : 'max-h-0'
         }`}
       >
         <div className="px-6 py-6 flex flex-col divide-y divide-rule">
@@ -113,13 +119,21 @@ const Navbar = () => {
               <span>{link.name}</span>
             </a>
           ))}
-          <div className="pt-5">
-            <a
-              href="tel:0143290714"
+          <div className="pt-5 space-y-3">
+            <button
+              type="button"
+              onClick={handleMobileReserve}
               className="flex items-center justify-center gap-2.5 w-full py-3.5 bg-vermilion text-paper hover:bg-vermilion-dark transition-colors text-xs uppercase tracking-[0.18em] font-medium"
             >
-              <Phone size={14} aria-hidden="true" />
-              <span>Réserver · 01 43 29 07 14</span>
+              <Calendar size={14} aria-hidden="true" />
+              <span>Réserver une table</span>
+            </button>
+            <a
+              href="tel:0143290714"
+              className="flex items-center justify-center gap-2 w-full py-2 font-mono text-xs uppercase tracking-[0.14em] text-ink-muted hover:text-vermilion transition-colors"
+            >
+              <Phone size={12} aria-hidden="true" />
+              <span>Ou appeler le 01 43 29 07 14</span>
             </a>
           </div>
         </div>

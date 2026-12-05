@@ -7,31 +7,26 @@ export default {
   theme: {
     extend: {
       colors: {
-        'brand-cream': '#FBF9F5',      // Fond principal blanc cassé / crème
-        'brand-warm': '#F3ECE2',       // Fond secondaire chaud / lin
-        'brand-card': '#FFFFFF',       // Cartes blanches douces
-        'brand-dark': '#201D1A',       // Texte foncé élégant (presque noir chaud)
-        'brand-charcoal': '#423D38',   // Titres secondaires / texte fort
-        'brand-muted': '#7D746D',      // Texte secondaire / sous-titres
-        'brand-border': '#EAE4DC',     // Bordures douces chaudes
-        'brand-red': '#B91C1C',        // Rouge vermillon profond
-        'brand-red-hover': '#991B1B',  // Hover vermillon
-        'brand-gold': '#C5A059',       // Doré mat chic
-        'brand-gold-light': '#F8F3E6', // Fond léger doré
+        'paper': '#F6F2E9',
+        'paper-alt': '#EDE6D8',
+        'paper-deep': '#E3DAC8',
+        'ink': '#1A1714',
+        'ink-soft': '#3F3932',
+        'ink-muted': '#635B52',
+        'rule': '#D6CCBC',
+        'vermilion': '#9E1B1B',
+        'vermilion-dark': '#7A1414',
+        'ochre': '#8C6828',
+        'lacquer': '#141210',
       },
       fontFamily: {
-        'serif': ['"Playfair Display"', 'serif'],
-        'sans': ['Inter', 'sans-serif'],
+        'serif': ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        'sans': ['"DM Sans"', 'system-ui', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
       },
-      animation: {
-        'ken-burns': 'ken-burns 20s ease-out infinite alternate',
+      transitionTimingFunction: {
+        'editorial': 'cubic-bezier(0.16, 1, 0.3, 1)',
       },
-      keyframes: {
-        'ken-burns': {
-          '0%': { transform: 'scale(1)' },
-          '100%': { transform: 'scale(1.1)' },
-        }
-      }
     },
   },
   plugins: [],
